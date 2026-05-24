@@ -8,7 +8,6 @@ public class Main {
         Arrays.fill(dist, Integer.MAX_VALUE);
         dist[start] = 0;
         
-        // 우선순위 큐: (비용, 노드) - 비용 기준 오름차순
         PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] - b[0]);
         pq.offer(new int[]{0, start});
         
@@ -17,7 +16,7 @@ public class Main {
             int cost = cur[0];
             int u = cur[1];
             
-            if (cost > dist[u]) continue;  // 이미 처리된 노드 스킵
+            if (cost > dist[u]) continue;
             
             for (int[] next : graph[u]) {
                 int nextCost = next[0];
@@ -53,5 +52,8 @@ public class Main {
             graph[A].add(new int[]{C, B});
             graph[B].add(new int[]{C, A});
         }
+        
+        int[] dist = dijkstra(graph, 1, N);
+        System.out.println(dist[N]);  // 헛간 N까지 최소 비용 출력
     }
 }
